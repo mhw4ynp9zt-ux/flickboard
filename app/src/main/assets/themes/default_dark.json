@@ -1,0 +1,20 @@
+{
+  "id": "default_dark",
+  "label": "Default Dark",
+  "backgroundColor": "#FF26282E",
+  "keyColor": "#FF62656E",
+  "keyPressedColor": "#FF7C808A",
+  "modifierKeyColor": "#FF43464E",
+  "labelColor": "#FFFFFFFF",
+  "flickGuideColor": "#FF3D6BD6",
+  "flickGuideLabelColor": "#FFD6DEF0",
+  "flickGuideSelectedLabelColor": "#FFFFFFFF",
+  "candidateBackgroundColor": "#FF26282E",
+  "candidateTextColor": "#FFFFFFFF",
+  "keyHeightDp": 50.0,
+  "keyGapDp": 3.0,
+  "keyCornerRadiusDp": 6.0,
+  "labelSizeSp": 20.0,
+  "hapticFeedback": true,
+  "flatKeys": false
+}
