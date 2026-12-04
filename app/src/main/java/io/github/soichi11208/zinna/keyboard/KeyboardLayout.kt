@@ -47,6 +47,8 @@ data class KeyRow(
 data class KeySpec(
     /** Horizontal share of the row. */
     val weight: Float = 1f,
+    /** Rows the key covers, downwards. The rows below must leave room with [KeyRow.padEnd]. */
+    val rowSpan: Int = 1,
     /** What the key does when tapped without flicking. */
     val center: KeyOutput,
     val left: KeyOutput? = null,

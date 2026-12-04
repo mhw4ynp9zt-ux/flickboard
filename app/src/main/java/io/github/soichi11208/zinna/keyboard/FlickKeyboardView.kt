@@ -106,6 +106,8 @@ class FlickKeyboardView @JvmOverloads constructor(
     private val activeTouches = mutableMapOf<Int, Touch>()
 
     private val keyPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x55000000 }
+    private val shadowRect = RectF()
     private val keyPressedPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val modifierPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
@@ -171,7 +173,7 @@ class FlickKeyboardView @JvmOverloads constructor(
                 val keyWidth = width * (key.weight / rowWeight)
                 placed += PlacedKey(
                     key,
-                    RectF(x + gap, y + gap, x + keyWidth - gap, y + rowHeight - gap),
+                    RectF(x + gap, y + gap, x + keyWidth - gap, y + rowHeight * key.rowSpan - gap),
                 )
                 x += keyWidth
             }
@@ -193,7 +195,14 @@ class FlickKeyboardView @JvmOverloads constructor(
                 placed.spec.style == KeyStyle.CHARACTER -> keyPaint
                 else -> modifierPaint
             }
-            if (paint != null) canvas.drawRoundRect(placed.bounds, radius, radius, paint)
+            if (paint != null) {
+                if (!theme.flatKeys) {
+                    shadowRect.set(placed.bounds)
+                    shadowRect.offset(0f, resources.displayMetrics.density)
+                    canvas.drawRoundRect(shadowRect, radius, radius, shadowPaint)
+                }
+                canvas.drawRoundRect(placed.bounds, radius, radius, paint)
+            }
             val baseline = placed.bounds.centerY() - (labelPaint.descent() + labelPaint.ascent()) / 2f
             canvas.drawText(faceLabel(placed.spec), placed.bounds.centerX(), baseline, labelPaint)
         }

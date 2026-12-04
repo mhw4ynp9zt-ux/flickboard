@@ -227,16 +227,25 @@ class ZinnaImeService : InputMethodService() {
     }
 
     /**
-     * Material You unless the user has dropped a theme file in.
+     * The bundled light or dark theme unless the user has dropped a theme file in.
      *
      * A user override wins because they asked for it explicitly; otherwise we follow the system
-     * palette, which also means the keyboard tracks light/dark without a setting.
+     * setting for light/dark, so the keyboard tracks it without a setting of its own.
      */
     private fun resolveTheme(): KeyboardTheme {
         val base = repository.loadTheme(MaterialYouTheme.ID)
-            ?: MaterialYouTheme.create(this, forceDark = settings.pureBlack)
+            ?: bundledTheme()
         val sized = base.copy(keyHeightDp = base.keyHeightDp * settings.keyHeightScale)
         return if (settings.pureBlack) sized.asPureBlack() else sized
+    }
+
+    private fun bundledTheme(): KeyboardTheme {
+        val night = resources.configuration.uiMode and
+            android.content.res.Configuration.UI_MODE_NIGHT_MASK ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+        val dark = night || settings.pureBlack
+        return repository.loadTheme(if (dark) "default_dark" else "default_light")
+            ?: if (dark) KeyboardTheme.Default else KeyboardTheme.Light
     }
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {

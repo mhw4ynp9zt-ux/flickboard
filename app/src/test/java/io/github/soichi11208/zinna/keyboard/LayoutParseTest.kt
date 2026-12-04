@@ -37,6 +37,13 @@ class LayoutParseTest {
     }
 
     @Test
+    fun tallEnterKeyHasRoomBelow() {
+        val kana = layouts().first { it.second.id == "flick_kana" }.second
+        assertEquals(2, kana.rows[2].keys.last().rowSpan)
+        for (row in kana.rows) assertEquals(5f, row.totalWeight, 0.001f)
+    }
+
+    @Test
     fun everyLayoutSwitchTargetExists() {
         val all = layouts()
         val ids = all.map { it.second.id }.toSet()

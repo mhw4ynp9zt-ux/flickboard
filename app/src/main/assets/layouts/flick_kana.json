@@ -8,9 +8,17 @@
         {
           "weight": 1.0,
           "center": {
-            "label": "↶",
+            "label": "→",
             "action": {
-              "type": "undo"
+              "type": "cursor",
+              "delta": 1
+            }
+          },
+          "left": {
+            "label": "←",
+            "action": {
+              "type": "cursor",
+              "delta": -1
             }
           },
           "style": "MODIFIER"
@@ -140,7 +148,7 @@
               "type": "backspace"
             }
           },
-          "style": "ACTION",
+          "style": "MODIFIER",
           "repeatable": true
         }
       ]
@@ -150,14 +158,12 @@
         {
           "weight": 1.0,
           "center": {
-            "label": "◀",
+            "label": "↶",
             "action": {
-              "type": "cursor",
-              "delta": -1
+              "type": "undo"
             }
           },
-          "style": "MODIFIER",
-          "repeatable": true
+          "style": "MODIFIER"
         },
         {
           "weight": 1.0,
@@ -279,13 +285,12 @@
         {
           "weight": 1.0,
           "center": {
-            "label": "▶",
+            "label": "空白",
             "action": {
-              "type": "cursor",
-              "delta": 1
+              "type": "space"
             }
           },
-          "style": "ACTION",
+          "style": "MODIFIER",
           "repeatable": true
         }
       ]
@@ -295,10 +300,10 @@
         {
           "weight": 1.0,
           "center": {
-            "label": "数字",
+            "label": "ABC",
             "action": {
               "type": "layout",
-              "layoutId": "flick_symbol"
+              "layoutId": "flick_ascii"
             }
           },
           "style": "MODIFIER"
@@ -423,13 +428,13 @@
         {
           "weight": 1.0,
           "center": {
-            "label": "␣",
+            "label": "改行",
             "action": {
-              "type": "space"
+              "type": "enter"
             }
           },
-          "style": "ACTION",
-          "repeatable": true
+          "style": "MODIFIER",
+          "rowSpan": 2
         }
       ]
     },
@@ -438,10 +443,10 @@
         {
           "weight": 1.0,
           "center": {
-            "label": "英数",
+            "label": "☆123",
             "action": {
               "type": "layout",
-              "layoutId": "flick_ascii"
+              "layoutId": "flick_symbol"
             }
           },
           "style": "MODIFIER"
@@ -556,18 +561,9 @@
             }
           },
           "label": "、。?!"
-        },
-        {
-          "weight": 1.0,
-          "center": {
-            "label": "↵",
-            "action": {
-              "type": "enter"
-            }
-          },
-          "style": "ACTION"
         }
-      ]
+      ],
+      "padEnd": 1.0
     }
   ]
 }
